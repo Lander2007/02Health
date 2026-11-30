@@ -234,7 +234,7 @@ export function MonitoringAppSection() {
             </h2>
           </div>
           <p className="text-xs text-[#25352F]/60 max-w-sm lg:text-right italic">
-            Illustrative demonstration values &mdash; not live hardware readings.
+            Illustrative demonstration values — not live hardware readings.
           </p>
         </div>
 
@@ -461,7 +461,7 @@ export function MonitoringAppSection() {
                   })}
                 </div>
                 <span className="font-mono text-[11px] text-[#25352F]/55">
-                  Demo Feed &middot; Local AP 192.168.4.1/api
+                  Demo Feed · Local AP 192.168.4.1/api
                 </span>
               </div>
 
@@ -475,7 +475,7 @@ export function MonitoringAppSection() {
                     {curScenario.temp}
                   </div>
                   <div className="mt-1 text-[10px] text-[#25352F]/45">
-                    DHT22 &middot; Demo
+                    DHT22 · Demo
                   </div>
                 </div>
                 <div className="py-5 px-4">
@@ -486,7 +486,7 @@ export function MonitoringAppSection() {
                     {curScenario.hum}
                   </div>
                   <div className="mt-1 text-[10px] text-[#25352F]/45">
-                    DHT22 &middot; Demo
+                    DHT22 · Demo
                   </div>
                 </div>
                 <div className="py-5 px-4">
@@ -516,7 +516,7 @@ export function MonitoringAppSection() {
                     </span>
                   </div>
                   <div className="mt-1 text-[10px] text-[#25352F]/45">
-                    0&ndash;100 Prototype
+                    0–100 Prototype
                   </div>
                 </div>
               </div>
@@ -545,7 +545,7 @@ export function MonitoringAppSection() {
             <div className="bg-white border hairline-dark p-6 sm:p-7">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
                 <h3 className="font-display font-bold text-lg text-[#173B4D]">
-                  Prototype Air Quality Score Categories (0&ndash;100)
+                  Prototype Air Quality Score Categories (0–100)
                 </h3>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#25352F]/50">
                   Internal Project Indicator
@@ -557,7 +557,7 @@ export function MonitoringAppSection() {
                     Excellent
                   </div>
                   <div className="mt-1 font-display font-bold text-xl text-[#42BFA5]">
-                    77 &ndash; 100
+                    77 – 100
                   </div>
                 </div>
                 <div className="p-4 border-r border-b hairline-dark">
@@ -565,7 +565,7 @@ export function MonitoringAppSection() {
                     Good
                   </div>
                   <div className="mt-1 font-display font-bold text-xl text-sky-700">
-                    35 &ndash; 76
+                    35 – 76
                   </div>
                 </div>
                 <div className="p-4 border-r border-b hairline-dark">
@@ -573,7 +573,7 @@ export function MonitoringAppSection() {
                     Warning
                   </div>
                   <div className="mt-1 font-display font-bold text-xl text-amber-700">
-                    15 &ndash; 34
+                    15 – 34
                   </div>
                 </div>
                 <div className="p-4 border-r border-b hairline-dark">
@@ -581,7 +581,7 @@ export function MonitoringAppSection() {
                     Critical
                   </div>
                   <div className="mt-1 font-display font-bold text-xl text-rose-700">
-                    0 &ndash; 14
+                    0 – 14
                   </div>
                 </div>
               </div>

@@ -235,9 +235,26 @@ export function FoundersSection() {
                           strength={0.22}
                           showGlow={false}
                           dataCursor="EXPLORE"
-                          className="px-4 py-2 bg-[#42BFA5] text-[#0B1A21] font-display font-semibold uppercase tracking-wider hover:bg-[#52d1b7]"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#42BFA5] text-[#0B1A21] font-display font-semibold uppercase tracking-wider hover:bg-[#52d1b7] text-xs rounded-full"
                         >
-                          <span>LinkedIn &nearr;</span>
+                          <span>LinkedIn</span>
+                          <svg
+                            width="11"
+                            height="11"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="inline-block"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M2.5 9.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5"
+                              stroke="currentColor"
+                              strokeWidth="1.75"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
                         </MagneticButton>
                       </div>
                     </div>
@@ -289,7 +306,7 @@ export function FoundersSection() {
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#173B4D]/70">
-                    O2HEALTH &middot; {f.id}
+                    O2HEALTH · {f.id}
                   </span>
                   <span className="font-display font-bold text-xs text-[#173B4D]">
                     O<span className="text-[#42BFA5]">2</span>Health

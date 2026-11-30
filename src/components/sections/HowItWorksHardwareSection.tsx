@@ -84,8 +84,8 @@ export function HowItWorksHardwareSection() {
 
           <div className="mt-10">
             <div className="font-mono text-[11px] tracking-[0.16em] uppercase text-[#E8F6F3]/65 mb-5">
-              Environmental Conditions &rarr; Sensors &rarr; ESP32 &rarr; Local
-              Wi-Fi / HTTP API &rarr; Mobile Application &rarr; Dashboard
+              Environmental Conditions → Sensors → ESP32 → Local
+              Wi-Fi / HTTP API → Mobile Application → Dashboard
             </div>
 
             {/* Animated Signal Flow Line */}

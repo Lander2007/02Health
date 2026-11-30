@@ -61,7 +61,7 @@ export function FooterSection() {
           <div className="font-mono text-[#42BFA5]/90">
             Local AP: O2Health · 192.168.4.1/api
           </div>
-          <div>&copy; 2026 O2Health &mdash; Smarter Spaces. Healthier Lives.</div>
+          <div>© 2026 O2Health — Smarter Spaces. Healthier Lives.</div>
         </div>
       </div>
     </footer>

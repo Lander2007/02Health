@@ -157,7 +157,7 @@ export function AboutObjectivesSection() {
                 Primary Objectives
               </span>
               <span className="font-mono text-[11px] text-[#25352F]/55 uppercase tracking-wider">
-                01 &mdash; 07
+                01 — 07
               </span>
             </div>
 
