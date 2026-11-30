@@ -42,7 +42,7 @@ export function HeroSection() {
       ref={sectionRef}
       id="hero"
       data-nav-theme="dark"
-      className="relative w-full h-screen min-h-[100svh] overflow-hidden bg-gradient-to-b from-[#173B4D] via-[#102936] to-[#09161D] text-[#F6F7F9] flex items-center justify-center text-center px-6"
+      className="relative w-full h-screen min-h-[100svh] overflow-hidden bg-gradient-to-b from-[#1F5168] via-[#173F53] to-[#113242] text-[#F6F7F9] flex items-center justify-center text-center px-6"
     >
       {/* Full-bleed Refractive Fluted-Glass Pulse Ring Shader */}
       <FlutedPulseHeroShader className="absolute inset-0 w-full h-full" />
@@ -50,7 +50,7 @@ export function HeroSection() {
       {/* Optical Vignette for High Display Contrast */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(9,22,29,0.14)_0%,rgba(9,22,29,0.74)_100%)] pointer-events-none"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,50,66,0.06)_0%,rgba(17,50,66,0.42)_100%)] pointer-events-none"
       />
 
       {/* Centered Editorial Composition — Strictly Zero Pills & Zero Clutter */}
