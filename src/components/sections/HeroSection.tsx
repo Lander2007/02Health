@@ -50,7 +50,7 @@ export function HeroSection() {
       {/* Optical Vignette for High Display Contrast */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,50,66,0.06)_0%,rgba(17,50,66,0.42)_100%)] pointer-events-none"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,59,77,0.04)_0%,rgba(20,59,77,0.26)_100%)] pointer-events-none"
       />
 
       {/* Centered Editorial Composition — Strictly Zero Pills & Zero Clutter */}
