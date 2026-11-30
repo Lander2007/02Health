@@ -32,31 +32,45 @@ void main() {
   vec2 toMouse = (uv - mouseUv) * vec2(aspect, 1.0);
   float mouseDist = length(toMouse);
 
-  // Fixed architectural diagonal fluted-glass ribs (never jitter or jump)
-  float rib = fract((uv.x * aspect * 0.85 + uv.y * 0.55) * 40.0);
-  float fluteOffset = (rib - 0.5) * 0.044;
+  // Smooth, jump-free pull field around the cursor
+  float pullField = exp(-mouseDist * mouseDist * 4.2) * u_hover;
 
-  // Smooth interactive ring center gliding with pointer
+  // Crisp architectural diagonal fluted-glass ribs
+  float ribCoord = (uv.x * aspect * 0.85 + uv.y * 0.55) * 40.0;
+  float rib = fract(ribCoord);
+  float ribId = floor(ribCoord);
+
+  // When pulled by the mouse, individual fluted glass strips separate & slide apart
+  float ribSlide = sin(ribId * 1.85 + u_time * 0.5) * pullField * 0.085;
+  float fluteAmp = 0.044 + pullField * 0.095;
+  float fluteOffset = (rib - 0.5) * fluteAmp;
+
+  // Ring center gently follows cursor + stretches elastically toward the mouse
   vec2 center = vec2(
-    0.50 + (mouseUv.x - 0.5) * 0.14,
-    0.50 + (mouseUv.y - 0.5) * 0.12
+    0.50 + (mouseUv.x - 0.5) * 0.16,
+    0.50 + (mouseUv.y - 0.5) * 0.14
   );
   vec2 p = (uv - center) * vec2(aspect, 1.0);
 
-  // Subtle chromatic glass refraction across each rib
-  vec2 pR = p + vec2(fluteOffset * 1.18, fluteOffset * 0.36);
-  vec2 pG = p + vec2(fluteOffset * 1.00, fluteOffset * 0.30);
-  vec2 pB = p + vec2(fluteOffset * 0.82, fluteOffset * 0.24);
+  // Elastic pull & strip separation toward cursor (smooth, zero discontinuity)
+  p -= toMouse * pullField * 0.28;
+  p += vec2(0.55, -0.85) * ribSlide;
 
-  // Smooth, steady breathing ring
+  // Fan out RGB / teal / mint optical layers as you pull them apart
+  float split = pullField * 0.95;
+  vec2 pR = p + vec2(fluteOffset * (1.22 + split), fluteOffset * (0.36 + split * 0.45));
+  vec2 pG = p + vec2(fluteOffset * 1.00, fluteOffset * 0.30);
+  vec2 pB = p + vec2(fluteOffset * (0.78 - split), fluteOffset * (0.24 - split * 0.45));
+
+  // Steady organic breathing ring
   float breath = 0.32 + sin(u_time * 1.05) * 0.022 + u_scroll * 0.30;
-  float th = 0.068;
+  float th = 0.068 + pullField * 0.018;
 
   float rR = exp(-pow(abs(length(pR) - breath) / th, 1.8));
   float rG = exp(-pow(abs(length(pG) - breath) / th, 1.8));
   float rB = exp(-pow(abs(length(pB) - breath) / th, 1.8));
 
-  // Brighter petrol-teal ground matching the luminous Hero aesthetic
+  // Luminous petrol-teal ground
   vec3 deepGround = vec3(0.078, 0.231, 0.302);   // #143B4D
   vec3 midGround  = vec3(0.102, 0.286, 0.373);   // #1A495F
   vec3 topGround  = vec3(0.129, 0.349, 0.447);   // #215972
@@ -72,13 +86,13 @@ void main() {
   col += vec3(rR * 0.48, rG * 0.95, rB * 0.86) * pulseTint * 1.35;
   col += vec3(pow(rR, 2.6) * 0.36, pow(rG, 2.6) * 0.46, pow(rB, 2.6) * 0.40) * mintLight;
 
-  // Smooth interactive cursor light illuminating the fluted ribs
-  float cursorGlow = exp(-pow(mouseDist / 0.38, 1.6)) * u_hover * 0.24;
+  // Soft cursor illumination across the parted flutes
+  float cursorGlow = exp(-pow(mouseDist / 0.38, 1.6)) * u_hover * 0.22;
   col += cursorGlow * mix(tealAccent, mintLight, 0.25);
 
   // Crisp architectural glass rib highlight
   float sheen = smoothstep(0.0, 0.16, rib) * (1.0 - smoothstep(0.16, 0.58, rib));
-  col += sheen * (rG * 0.24 + cursorGlow * 0.25 + 0.032);
+  col += sheen * (rG * 0.25 + pullField * 0.065 + 0.032);
 
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -189,9 +203,9 @@ export function FlutedPulseHeroShader({
       if (disposed) return;
       if (visible && !document.hidden) {
         const motionScale = prefersReducedMotion ? 0.5 : 1;
-        mx += (targetMx - mx) * 0.06;
-        my += (targetMy - my) * 0.06;
-        hover += (targetHover - hover) * 0.05;
+        mx += (targetMx - mx) * 0.075;
+        my += (targetMy - my) * 0.075;
+        hover += (targetHover - hover) * 0.06;
 
         gl.useProgram(prog);
         gl.uniform2f(uRes, canvas.width, canvas.height);
